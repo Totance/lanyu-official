@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>岚隅 LANYU｜当代东方器物 · 铜雕艺术与案头清供</title>
+  <style>
+    /* ========================================================================
+       LANYU (岚隅) v2.0 — Luxury Maison Editorial Design System
+       Strict Architectural Grid · Zero-Radius Precision · High-Craft Typography
+       ======================================================================== */
+    :root {
+      --ink-deep: #15171a;
+      --ink-surface: #1d2025;
+      --ink-border: rgba(235, 228, 216, 0.13);
+      --ink-text: #ebe4d8;
+      --ink-muted: #9b9589;
+
+      --paper-bg: #f5f1e9;
+      --paper-surface: #ede7dc;
+      --paper-card: #faf7f2;
+      --paper-border: rgba(28, 30, 34, 0.12);
+      --paper-text: #1c1e22;
+      --paper-muted: #666a70;
+
+      --bronze: #8e6840;
+      --bronze-light: #be976a;
+      --cinnabar: #9b3830;
+
+      --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+      --font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease-maison: cubic-bezier(0.16, 1, 0.3, 1);
+      --container: 1200px;
+      --sec-pad: clamp(5rem, 9.5vw, 8.5rem);
+      --nav-h: 72px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 15px; background: var(--ink-deep); color: var(--paper-text); }
+    body { margin: 0; font-family: var(--font-sans); line-height: 1.85; -webkit-font-smoothing: antialiased; overflow-x: hidden; background: var(--paper-bg); }
+    img { display: block; max-width: 100%; height: auto; }
+    button, input, select { font-family: inherit; color: inherit; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Ultra-subtle Mineral / Xuan Paper Grain */
+    .grain-overlay {
+      position: fixed; inset: 0; pointer-events: none; z-index: 90; opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .container { width: min(100% - 3rem, var(--container)); margin-inline: auto; }
+    .section-dark { background: var(--ink-deep); color: var(--ink-text); position: relative; }
+    .section-paper { background: var(--paper-bg); color: var(--paper-text); position: relative; }
+
+    /* Maison Typography System */
+    .micro-label {
+      display: inline-flex; align-items: center; gap: 0.9rem;
+      font-family: var(--font-serif); font-size: 0.7rem; letter-spacing: 0.28em;
+      text-transform: uppercase; color: var(--bronze); font-weight: 400;
+    }
+    .section-dark .micro-label { color: var(--bronze-light); }
+    .micro-label::before { content: ""; width: 28px; height: 1px; background: currentColor; opacity: 0.65; }
+
+    .maison-heading {
+      font-family: var(--font-serif); font-size: clamp(1.8rem, 3.2vw, 2.75rem);
+      font-weight: 400; line-height: 1.38; letter-spacing: 0.16em; margin: 1.1rem 0 1.4rem;
+    }
+    html[lang="en"] .maison-heading { letter-spacing: 0.03em; line-height: 1.22; }
+
+    .seal-stamp {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 22px; height: 22px; background: var(--cinnabar); color: #f6f1e8;
+      font-family: var(--font-serif); font-size: 11px; line-height: 1;
+      flex-shrink: 0; box-shadow: inset 0 0 0 1px rgba(246, 241, 232, 0.45);
+    }
+
+    /* Architectural Hairline Buttons (Zero radius, restrained luxury) */
+    .btn-maison-dark {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.7rem;
+      padding: 0.9rem 2rem; background: var(--paper-text); color: var(--paper-bg);
+      border: 1px solid var(--paper-text); border-radius: 0;
+      font-size: 0.78rem; letter-spacing: 0.22em; cursor: pointer;
+      transition: background-color 0.45s var(--ease-maison), color 0.45s var(--ease-maison), border-color 0.45s;
+    }
+    .btn-maison-dark:hover { background: var(--bronze); border-color: var(--bronze); color: #faf6ef; }
+
+    .btn-maison-light {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.7rem;
+      padding: 0.9rem 2rem; background: var(--ink-text); color: var(--ink-deep);
+      border: 1px solid var(--ink-text); border-radius: 0;
+      font-size: 0.78rem; letter-spacing: 0.22em; cursor: pointer;
+      transition: background-color 0.45s var(--ease-maison), color 0.45s var(--ease-maison), border-color 0.45s;
+    }
+    .btn-maison-light:hover { background: var(--bronze-light); border-color: var(--bronze-light); color: var(--ink-deep); }
+
+    .btn-maison-outline {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.7rem;
+      padding: 0.9rem 1.85rem; background: transparent; color: var(--ink-text);
+      border: 1px solid rgba(235, 228, 216, 0.36); border-radius: 0;
+      font-size: 0.78rem; letter-spacing: 0.2em; cursor: pointer;
+      transition: border-color 0.4s, background-color 0.4s;
+    }
+    .btn-maison-outline:hover { border-color: var(--bronze-light); background: rgba(190, 151, 106, 0.1); }
+
+    .btn-maison-outline-paper {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.7rem;
+      padding: 0.85rem 1.75rem; background: transparent; color: var(--paper-text);
+      border: 1px solid var(--paper-border); border-radius: 0;
+      font-size: 0.78rem; letter-spacing: 0.18em; cursor: pointer;
+      transition: border-color 0.35s, color 0.35s;
+    }
+    .btn-maison-outline-paper:hover { border-color: var(--paper-text); }
+
+    html[lang="en"] .btn-maison-dark,
+    html[lang="en"] .btn-maison-light,
+    html[lang="en"] .btn-maison-outline,
+    html[lang="en"] .btn-maison-outline-paper {
+      letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.74rem;
+    }
+
+    /* ========================================================================
+       HEADER NAVIGATION
+       ======================================================================== */
+    .site-header {
+      position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h); z-index: 60;
+      display: flex; align-items: center; color: var(--ink-text);
+      border-bottom: 1px solid transparent;
+      transition: background-color 0.5s var(--ease-maison), border-color 0.5s;
+    }
+    .site-header.scrolled {
+      background: rgba(21, 23, 26, 0.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom-color: var(--ink-border);
+    }
+    .nav-inner { width: min(100% - 3rem, var(--container)); margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand-mark { display: inline-flex; align-items: center; gap: 0.75rem; }
+    .brand-cn { font-family: var(--font-serif); font-size: 1.32rem; font-weight: 500; letter-spacing: 0.28em; }
+    .brand-en { font-family: var(--font-serif); font-size: 0.68rem; letter-spacing: 0.34em; color: var(--bronze-light); padding-left: 0.75rem; border-left: 1px solid var(--ink-border); }
+
+    .nav-links { display: flex; align-items: center; gap: 2.2rem; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { font-size: 0.8rem; letter-spacing: 0.18em; color: rgba(235, 228, 216, 0.76); position: relative; padding-block: 5px; transition: color 0.35s; }
+    html[lang="en"] .nav-links a { letter-spacing: 0.1em; font-size: 0.74rem; text-transform: uppercase; }
+    .nav-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--bronze-light); transform: scaleX(0); transform-origin: right; transition: transform 0.45s var(--ease-maison); }
+    .nav-links a:hover { color: var(--ink-text); }
+    .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+    .nav-actions { display: flex; align-items: center; gap: 0.75rem; }
+    .lang-toggle { display: inline-flex; border: 1px solid var(--ink-border); font-size: 0.7rem; letter-spacing: 0.12em; }
+    .lang-toggle button { background: transparent; border: none; padding: 0.34rem 0.6rem; cursor: pointer; color: var(--ink-muted); transition: 0.3s; }
+    .lang-toggle button.active { background: rgba(235, 228, 216, 0.12); color: var(--ink-text); }
+
+    .nav-action-btn {
+      background: transparent; border: 1px solid var(--ink-border); padding: 0.38rem 0.82rem;
+      font-size: 0.74rem; letter-spacing: 0.16em; cursor: pointer; color: var(--ink-text);
+      display: inline-flex; align-items: center; gap: 0.45rem; transition: 0.35s;
+    }
+    .nav-action-btn:hover { border-color: var(--bronze-light); }
+    .bag-badge { font-family: var(--font-serif); font-size: 0.72rem; color: var(--bronze-light); }
+    .mobile-menu-btn { display: none; background: transparent; border: 1px solid var(--ink-border); color: var(--ink-text); width: 36px; height: 36px; cursor: pointer; align-items: center; justify-content: center; }
+
+    /* ========================================================================
+       01. CINEMATIC FULL-BLEED HERO (DARK INK)
+       ======================================================================== */
+    .hero {
+      position: relative; min-height: 94vh; display: flex; align-items: flex-end;
+      padding-top: var(--nav-h); padding-bottom: clamp(4rem, 9vh, 6.5rem);
+      background: var(--ink-deep); color: var(--ink-text); overflow: hidden;
+    }
+    .hero-media { position: absolute; inset: 0; z-index: 0; }
+    .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 56% 58%; transform: scale(1.02); animation: heroSlow 18s var(--ease-maison) infinite alternate; }
+    @keyframes heroSlow { from { transform: scale(1.01); } to { transform: scale(1.06); } }
+    .hero-scrim {
+      position: absolute; inset: 0; z-index: 1;
+      background:
+        linear-gradient(180deg, rgba(16,18,21,0.55) 0%, rgba(16,18,21,0.16) 42%, rgba(16,18,21,0.85) 100%),
+        linear-gradient(90deg, rgba(16,18,21,0.78) 0%, rgba(16,18,21,0.22) 55%, rgba(16,18,21,0.3) 100%);
+    }
+    .hero-content { position: relative; z-index: 2; width: min(100% - 3rem, var(--container)); margin-inline: auto; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 3rem; }
+    .hero-copy { max-width: 620px; }
+    .hero-kicker { font-family: var(--font-serif); font-size: 0.72rem; letter-spacing: 0.34em; color: var(--bronze-light); text-transform: uppercase; margin: 0 0 1.25rem; }
+    .hero-title { font-family: var(--font-serif); font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 400; line-height: 1.26; letter-spacing: 0.18em; margin: 0 0 1.35rem; color: #f4eee3; }
+    html[lang="en"] .hero-title { font-size: clamp(2.2rem, 4.4vw, 3.5rem); letter-spacing: 0.04em; line-height: 1.14; }
+    .hero-desc { font-size: 0.94rem; color: rgba(235, 228, 216, 0.78); max-width: 500px; margin: 0 0 2.4rem; line-height: 1.95; }
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+    .hero-vertical { display: flex; flex-direction: column; align-items: center; gap: 1.2rem; }
+    .vertical-poem { writing-mode: vertical-rl; font-family: var(--font-serif); font-size: 0.86rem; letter-spacing: 0.46em; color: rgba(235, 228, 216, 0.68); border-right: 1px solid rgba(190, 151, 106, 0.45); padding-right: 0.85rem; }
+    .scroll-line { width: 1px; height: 48px; background: linear-gradient(180deg, var(--bronze-light), transparent); }
+
+    /* ========================================================================
+       MANIFESTO INTERLUDE (PURE MAISON BREATHING SPACE)
+       ======================================================================== */
+    .manifesto-band {
+      padding-block: clamp(4.5rem, 8vw, 6.5rem);
+      border-bottom: 1px solid var(--paper-border);
+      text-align: center;
+    }
+    .manifesto-inner { max-width: 780px; margin-inline: auto; display: flex; flex-direction: column; align-items: center; gap: 1.4rem; }
+    .manifesto-quote {
+      font-family: var(--font-serif); font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+      font-weight: 400; letter-spacing: 0.18em; line-height: 1.85; margin: 0; color: var(--paper-text);
+    }
+    html[lang="en"] .manifesto-quote { letter-spacing: 0.03em; font-style: italic; line-height: 1.65; }
+    .manifesto-sub { font-family: var(--font-serif); font-size: 0.76rem; letter-spacing: 0.28em; color: var(--bronze); text-transform: uppercase; }
+
+    /* ========================================================================
+       02. BRAND CHRONICLE & ORIGIN STORY (XUAN PAPER MONOGRAPH)
+       ======================================================================== */
+    .chronicle { padding-block: var(--sec-pad); border-bottom: 1px solid var(--paper-border); }
+    .chronicle-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
+    .story-chapter-tag { font-family: var(--font-serif); font-size: 0.74rem; letter-spacing: 0.24em; color: var(--bronze); margin-bottom: 0.5rem; }
+    .story-lead { font-family: var(--font-serif); font-size: clamp(1.08rem, 1.55vw, 1.28rem); line-height: 1.95; color: var(--paper-text); margin: 0 0 1.4rem; font-weight: 400; }
+    .story-prose { font-size: 0.92rem; color: var(--paper-muted); line-height: 2.02; margin: 0 0 1.35rem; }
+
+    .etymology-box {
+      display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--paper-border); border-bottom: 1px solid var(--paper-border);
+      margin-top: 2rem;
+    }
+    .etymology-cell { padding: 1.6rem 1.4rem 1.6rem 0; }
+    .etymology-cell:last-child { padding: 1.6rem 0 1.6rem 1.6rem; border-left: 1px solid var(--paper-border); }
+    .etymology-char { font-family: var(--font-serif); font-size: 2rem; font-weight: 400; color: var(--paper-text); line-height: 1; margin-bottom: 0.65rem; display: flex; align-items: baseline; gap: 0.65rem; }
+    .etymology-char span { font-size: 0.72rem; letter-spacing: 0.24em; color: var(--bronze); text-transform: uppercase; }
+    .etymology-cell p { margin: 0; font-size: 0.84rem; color: var(--paper-muted); line-height: 1.82; }
+
+    .chronicle-right { display: flex; flex-direction: column; gap: 2.2rem; }
+    .maison-principles { border-top: 1px solid var(--paper-text); }
+    .principle-row { display: grid; grid-template-columns: 52px 1fr; gap: 1rem; padding-block: 1.55rem; border-bottom: 1px solid var(--paper-border); }
+    .principle-idx { font-family: var(--font-serif); font-size: 0.78rem; letter-spacing: 0.2em; color: var(--bronze); padding-top: 0.25rem; }
+    .principle-row h3 { font-family: var(--font-serif); font-size: 1.06rem; font-weight: 500; letter-spacing: 0.12em; margin: 0 0 0.45rem; }
+    .principle-row p { margin: 0; font-size: 0.87rem; color: var(--paper-muted); line-height: 1.85; }
+
+    /* ========================================================================
+       03. CURATED OBJECTS — STRICT 3-COLUMN SWISS-ORIENTAL ALIGNED GALLERY
+       ======================================================================== */
+    .objects-section { padding-block: var(--sec-pad); }
+    .catalog-header {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 1.5rem; padding-bottom: 1.8rem; margin-bottom: 3rem;
+      border-bottom: 1px solid var(--paper-border);
+    }
+    .catalog-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 1.4rem; }
+    .filter-tab {
+      background: transparent; border: none; border-bottom: 1px solid transparent;
+      padding: 0.35rem 0; font-size: 0.82rem; letter-spacing: 0.14em;
+      color: var(--paper-muted); cursor: pointer; transition: color 0.3s, border-color 0.3s;
+    }
+    .filter-tab:hover { color: var(--paper-text); }
+    .filter-tab.active { color: var(--paper-text); border-bottom-color: var(--paper-text); }
+
+    .currency-switch { display: inline-flex; border: 1px solid var(--paper-border); font-size: 0.72rem; letter-spacing: 0.08em; }
+    .currency-switch button { border: none; background: transparent; padding: 0.32rem 0.65rem; cursor: pointer; color: var(--paper-muted); }
+    .currency-switch button.active { background: var(--paper-text); color: var(--paper-bg); }
+
+    /* STRICT HORIZONTALLY ALIGNED 3-COLUMN GRID (Zero stagger, exact baselines) */
+    .objects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: clamp(1.6rem, 3vw, 2.8rem);
+      row-gap: 3.5rem;
+      align-items: stretch;
+    }
+
+    .object-card {
+      display: grid;
+      grid-template-rows: auto auto auto 1fr auto;
+      cursor: pointer;
+    }
+
+    /* Pure unbadged museum print frame */
+    .object-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: var(--ink-surface);
+      margin-bottom: 1.2rem;
+    }
+    .object-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 1.05s var(--ease-maison);
+    }
+    .object-card:hover .object-frame img {
+      transform: scale(1.035);
+    }
+
+    /* Flush-aligned metadata strictly matching exact image left & right edges */
+    .object-index-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--paper-border);
+      margin-bottom: 0.55rem;
+    }
+    .object-edition-label {
+      font-family: var(--font-serif);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      color: var(--bronze);
+      text-transform: uppercase;
+    }
+    .object-price {
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      color: var(--paper-text);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .object-title {
+      font-family: var(--font-serif);
+      font-size: 1.14rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      line-height: 1.45;
+      margin: 0 0 0.45rem;
+      color: var(--paper-text);
+    }
+    html[lang="en"] .object-title { letter-spacing: 0.02em; font-size: 1.06rem; }
+
+    .object-material {
+      font-size: 0.82rem;
+      color: var(--paper-muted);
+      line-height: 1.72;
+      margin: 0 0 1.25rem;
+    }
+
+    .object-cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--paper-border);
+      font-size: 0.76rem;
+      letter-spacing: 0.16em;
+      color: var(--paper-muted);
+    }
+    .object-cta-link {
+      color: var(--paper-text);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: color 0.35s, gap 0.35s var(--ease-maison);
+    }
+    .object-card:hover .object-cta-link { color: var(--bronze); gap: 0.7rem; }
+
+    /* ========================================================================
+       04. COLLABORATING ARTISTS & BRONZE STUDIO EXHIBITION (DEEP INK MAISON)
+       ======================================================================== */
+    .artists-section { padding-block: var(--sec-pad); }
+
+    .artist-feature-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: clamp(2.5rem, 6vw, 5.5rem);
+      align-items: center;
+      margin-top: 2.5rem;
+      padding-bottom: clamp(3.5rem, 7vw, 5.5rem);
+      border-bottom: 1px solid var(--ink-border);
+    }
+
+    .artist-portrait-frame {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border: 1px solid var(--ink-border);
+      background: var(--ink-surface);
+    }
+    .artist-portrait-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .artist-portrait-caption {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: 0.9rem 1.2rem;
+      background: linear-gradient(180deg, transparent, rgba(16,18,21,0.88));
+      font-size: 0.72rem; letter-spacing: 0.18em; color: rgba(235, 228, 216, 0.8);
+    }
+
+    .artist-role-tag {
+      font-family: var(--font-serif); font-size: 0.76rem; letter-spacing: 0.24em;
+      color: var(--bronze-light); text-transform: uppercase; margin-bottom: 0.75rem;
+    }
+    .artist-name {
+      font-family: var(--font-serif); font-size: clamp(1.65rem, 2.8vw, 2.3rem);
+      font-weight: 400; letter-spacing: 0.16em; margin: 0 0 1.25rem; color: #f4eee3;
+    }
+    .artist-quote {
+      font-family: var(--font-serif); font-size: 1.06rem; line-height: 1.9;
+      color: var(--ink-text); padding-left: 1.25rem; border-left: 1px solid var(--bronze-light);
+      margin: 0 0 1.5rem; font-weight: 400;
+    }
+    .artist-bio { font-size: 0.9rem; color: var(--ink-muted); line-height: 1.95; margin: 0 0 1.75rem; }
+
+    .artist-meta-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem;
+      padding-block: 1.35rem; border-top: 1px solid var(--ink-border); border-bottom: 1px solid var(--ink-border);
+      margin-bottom: 2rem; font-size: 0.84rem;
+    }
+    .artist-meta-label { display: block; font-size: 0.68rem; letter-spacing: 0.22em; color: var(--bronze-light); text-transform: uppercase; margin-bottom: 0.3rem; }
+
+    /* Open Residency Roster (Showing Future Artist Horizon) */
+    .residency-roster {
+      padding-top: clamp(3rem, 6vw, 4.5rem);
+      padding-bottom: clamp(3.5rem, 7vw, 5.5rem);
+      border-bottom: 1px solid var(--ink-border);
+    }
+    .roster-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 2rem; }
+    .roster-header h3 { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 400; letter-spacing: 0.14em; margin: 0; }
+    .roster-header span { font-size: 0.78rem; letter-spacing: 0.14em; color: var(--ink-muted); }
+
+    .roster-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.8rem; }
+    .roster-card { padding: 1.65rem; background: var(--ink-surface); border: 1px solid var(--ink-border); display: flex; flex-direction: column; justify-content: space-between; gap: 1.1rem; }
+    .roster-card.active-seat { border-color: rgba(190, 151, 106, 0.45); }
+    .roster-num { font-family: var(--font-serif); font-size: 0.72rem; letter-spacing: 0.24em; color: var(--bronze-light); }
+    .roster-card h4 { font-family: var(--font-serif); font-size: 1.08rem; font-weight: 400; letter-spacing: 0.1em; margin: 0.45rem 0 0.5rem; color: var(--ink-text); }
+    .roster-card p { margin: 0; font-size: 0.84rem; color: var(--ink-muted); line-height: 1.8; }
+    .roster-status { font-size: 0.72rem; letter-spacing: 0.18em; color: var(--bronze-light); padding-top: 0.9rem; border-top: 1px solid var(--ink-border); }
+
+    /* 72 Hours of Clay & Fire Documentary */
+    .atelier-doc { padding-top: clamp(3.5rem, 7vw, 5.5rem); }
+    .atelier-doc-head { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: end; margin-bottom: 2.6rem; }
+    .atelier-doc-head p { margin: 0; font-size: 0.91rem; color: var(--ink-muted); line-height: 1.92; }
+
+    .studio-wide-frame { margin: 0 0 3rem; border: 1px solid var(--ink-border); overflow: hidden; }
+    .studio-wide-frame img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .studio-wide-cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding: 0.95rem 1.4rem; background: var(--ink-surface); font-size: 0.76rem; letter-spacing: 0.14em; color: var(--ink-muted); }
+
+    .craft-timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem; margin-bottom: 3.5rem; }
+    .craft-stage { padding-top: 1.25rem; border-top: 1px solid var(--ink-border); }
+    .craft-roman { font-family: var(--font-serif); font-size: 0.76rem; letter-spacing: 0.24em; color: var(--bronze-light); margin-bottom: 0.55rem; }
+    .craft-stage h4 { font-family: var(--font-serif); font-size: 1.04rem; font-weight: 400; letter-spacing: 0.1em; margin: 0 0 0.5rem; color: var(--ink-text); }
+    .craft-stage p { margin: 0; font-size: 0.84rem; color: var(--ink-muted); line-height: 1.8; }
+
+    .edition-strip {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.8rem;
+      padding: 2.2rem 2.5rem; background: var(--ink-surface); border: 1px solid rgba(190, 151, 106, 0.35);
+    }
+    .edition-strip h3 { font-family: var(--font-serif); font-size: 1.32rem; font-weight: 400; letter-spacing: 0.12em; margin: 0.4rem 0 0.45rem; }
+    .edition-strip p { margin: 0; font-size: 0.88rem; color: var(--ink-muted); }
+
+    /* ========================================================================
+       05. SOLAR TERM MONOGRAPH (WARM XUAN PAPER)
+       ======================================================================== */
+    .almanac { padding-block: var(--sec-pad); }
+    .almanac-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: clamp(2.5rem, 6vw, 5.5rem); align-items: start; }
+    .almanac-monograph { padding: clamp(2rem, 4vw, 3rem); background: var(--paper-card); border: 1px solid var(--paper-border); }
+    .almanac-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 1.2rem; margin-bottom: 1.4rem; border-bottom: 1px solid var(--paper-border); }
+    .almanac-term { font-family: var(--font-serif); font-size: 2rem; font-weight: 400; letter-spacing: 0.22em; }
+    .almanac-sub { font-family: var(--font-serif); font-size: 0.74rem; letter-spacing: 0.2em; color: var(--bronze); }
+    .ritual-ol { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-direction: column; gap: 1rem; border-top: 1px solid var(--paper-border); padding-top: 1.4rem; }
+    .ritual-ol li { display: grid; grid-template-columns: 34px 1fr; gap: 0.6rem; font-size: 0.89rem; line-height: 1.8; }
+    .ritual-ol span { font-family: var(--font-serif); color: var(--bronze); }
+
+    .journal-stack { display: flex; flex-direction: column; border-top: 1px solid var(--paper-text); }
+    .journal-item { padding-block: 1.65rem; border-bottom: 1px solid var(--paper-border); }
+    .journal-kicker { font-family: var(--font-serif); font-size: 0.7rem; letter-spacing: 0.22em; color: var(--bronze); text-transform: uppercase; margin-bottom: 0.45rem; }
+    .journal-item h3 { font-family: var(--font-serif); font-size: 1.12rem; font-weight: 500; letter-spacing: 0.06em; margin: 0 0 0.5rem; }
+    .journal-item p { margin: 0; font-size: 0.88rem; color: var(--paper-muted); line-height: 1.86; }
+
+    /* ========================================================================
+       06. FOOTER (MAISON CLOSING)
+       ======================================================================== */
+    .site-footer { background: #111316; color: var(--ink-text); padding-top: clamp(4.2rem, 8vw, 6rem); padding-bottom: 2.4rem; border-top: 1px solid var(--ink-border); }
+    .footer-grid { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); padding-bottom: 3.2rem; border-bottom: 1px solid var(--ink-border); }
+    .footer-brand { display: flex; align-items: flex-start; gap: 1.2rem; }
+    .footer-emblem { width: 68px; height: 68px; border-radius: 50%; border: 1px solid rgba(190, 151, 106, 0.35); flex-shrink: 0; }
+    .footer-brand h4 { font-family: var(--font-serif); font-size: 1.16rem; font-weight: 400; letter-spacing: 0.24em; margin: 0 0 0.5rem; }
+    .footer-brand p, .footer-col p { margin: 0 0 1rem; font-size: 0.84rem; color: var(--ink-muted); line-height: 1.85; }
+    .footer-col h5 { font-family: var(--font-serif); font-size: 0.78rem; letter-spacing: 0.24em; color: var(--bronze-light); text-transform: uppercase; margin: 0 0 1rem; font-weight: 400; }
+    .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding-top: 1.6rem; font-size: 0.74rem; color: var(--ink-muted); letter-spacing: 0.1em; }
+
+    /* ========================================================================
+       OVERLAYS: OBJECT DOSSIER, COLLECTOR BAG, WECHAT CURATORIAL MODAL
+       ======================================================================== */
+    .backdrop { position: fixed; inset: 0; background: rgba(10,11,14,0.72); backdrop-filter: blur(5px); z-index: 80; opacity: 0; pointer-events: none; transition: opacity 0.45s var(--ease-maison); }
+    .backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(100vw, 500px); background: var(--paper-bg); color: var(--paper-text); z-index: 85; transform: translateX(100%); transition: transform 0.55s var(--ease-maison); display: flex; flex-direction: column; }
+    .drawer.open { transform: translateX(0); }
+    .drawer-header { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 1.7rem; border-bottom: 1px solid var(--paper-border); }
+    .drawer-title { font-family: var(--font-serif); font-size: 0.86rem; letter-spacing: 0.22em; text-transform: uppercase; }
+    .close-btn { background: transparent; border: 1px solid var(--paper-border); width: 32px; height: 32px; cursor: pointer; font-size: 1.05rem; display: inline-flex; align-items: center; justify-content: center; }
+    .close-btn:hover { border-color: var(--paper-text); }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 1.65rem 1.7rem; }
+    .dossier-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 1.35rem; }
+    .dossier-head-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.4rem; }
+    .dossier-head-row h3 { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 500; letter-spacing: 0.08em; margin: 0; }
+    .dossier-price { font-family: var(--font-serif); font-size: 1.15rem; color: var(--bronze); }
+    .dossier-specs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; padding: 1.15rem; background: var(--paper-card); border: 1px solid var(--paper-border); margin: 1.2rem 0; font-size: 0.82rem; }
+    .spec-k { display: block; font-size: 0.68rem; letter-spacing: 0.16em; color: var(--bronze); text-transform: uppercase; margin-bottom: 0.2rem; }
+    .curator-note { border-left: 1.5px solid var(--bronze); padding-left: 1.1rem; margin: 1.25rem 0; font-size: 0.86rem; color: var(--paper-muted); line-height: 1.88; }
+    .curator-note strong { color: var(--paper-text); font-weight: 500; }
+    .drawer-footer { padding: 1.25rem 1.7rem; border-top: 1px solid var(--paper-border); background: var(--paper-card); display: flex; flex-direction: column; gap: 0.65rem; }
+
+    .bag-item { display: grid; grid-template-columns: 68px 1fr auto; gap: 1rem; padding-bottom: 1.1rem; margin-bottom: 1.1rem; border-bottom: 1px solid var(--paper-border); align-items: center; }
+    .bag-item img { width: 68px; height: 85px; object-fit: cover; }
+    .bag-item h4 { font-family: var(--font-serif); font-size: 0.94rem; font-weight: 500; margin: 0 0 0.2rem; }
+    .bag-item p { font-size: 0.78rem; color: var(--paper-muted); margin: 0 0 0.45rem; }
+    .qty-box { display: inline-flex; align-items: center; border: 1px solid var(--paper-border); }
+    .qty-box button { background: transparent; border: none; width: 25px; height: 25px; cursor: pointer; }
+    .qty-box span { min-width: 24px; text-align: center; font-size: 0.8rem; }
+
+    .form-field { margin-bottom: 0.9rem; }
+    .form-field label { display: block; font-size: 0.74rem; letter-spacing: 0.12em; color: var(--paper-muted); margin-bottom: 0.35rem; }
+    .form-field input, .form-field select { width: 100%; padding: 0.65rem 0.85rem; border: 1px solid var(--paper-border); background: var(--paper-card); border-radius: 0; font-size: 0.86rem; }
+    .form-field input:focus, .form-field select:focus { outline: none; border-color: var(--paper-text); }
+    .confirm-box { padding: 1rem 1.15rem; background: rgba(142, 104, 64, 0.1); border-left: 2px solid var(--bronze); font-size: 0.84rem; line-height: 1.75; margin-top: 0.9rem; }
+
+    .modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -46%); width: min(92vw, 430px); background: var(--paper-bg); color: var(--paper-text); z-index: 86; padding: 2rem; border: 1px solid var(--paper-border); opacity: 0; pointer-events: none; transition: 0.4s var(--ease-maison); }
+    .modal.open { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%); }
+    .qr-box { width: 168px; height: 168px; margin: 1.2rem auto; border: 1px solid var(--paper-border); padding: 12px; background: var(--paper-card); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.5rem; }
+    .qr-box img { width: 76px; height: 76px; border-radius: 50%; }
+
+    .mobile-nav { position: fixed; inset: var(--nav-h) 0 0 0; background: rgba(21,23,26,0.98); z-index: 55; display: flex; flex-direction: column; padding: 2.5rem 2rem; gap: 1.35rem; transform: translateY(-100%); opacity: 0; pointer-events: none; transition: 0.45s var(--ease-maison); }
+    .mobile-nav.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+    .mobile-nav a { font-family: var(--font-serif); font-size: 1.25rem; letter-spacing: 0.2em; color: var(--ink-text); padding-bottom: 0.95rem; border-bottom: 1px solid var(--ink-border); }
+
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: inline-flex; }
+      .objects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .chronicle-grid, .artist-feature-grid, .atelier-doc-head, .almanac-grid, .footer-grid { grid-template-columns: 1fr; }
+      .roster-grid { grid-template-columns: 1fr; }
+      .craft-timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-content { grid-template-columns: 1fr; }
+      .hero-vertical { display: none; }
+    }
+    @media (max-width: 640px) {
+      .container, .nav-inner, .hero-content { width: min(100% - 2rem, var(--container)); }
+      .brand-en, .hide-sm { display: none; }
+      .objects-grid, .craft-timeline, .etymology-box { grid-template-columns: 1fr; }
+      .etymology-cell:last-child { border-left: none; border-top: 1px solid var(--paper-border); padding: 1.4rem 0; }
+      .edition-strip { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- HEADER -->
+  <header id="siteHeader" class="site-header">
+    <div class="nav-inner">
+      <a href="#hero" class="brand-mark" aria-label="岚隅 LANYU">
+        <span class="brand-cn">岚隅</span>
+        <span class="brand-en">L A N Y U</span>
+      </a>
+      <nav aria-label="主导航">
+        <ul class="nav-links">
+          <li><a href="#chronicle" data-i18n="nav.chronicle">品牌纪事</a></li>
+          <li><a href="#objects" data-i18n="nav.objects">馆藏器物</a></li>
+          <li><a href="#artists" data-i18n="nav.artists">合作艺术家</a></li>
+          <li><a href="#almanac" data-i18n="nav.almanac">节气长札</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group">
+          <button type="button" class="lang-btn active" data-lang="zh">中</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button type="button" class="nav-action-btn" data-open-wechat>
+          <span class="hide-sm" data-i18n="nav.inquire">私洽</span>
+          <span class="seal-stamp" style="width:15px;height:15px;font-size:9px;">岚</span>
+        </button>
+        <button type="button" class="nav-action-btn" data-open-bag>
+          <span data-i18n="nav.bag">收藏袋</span>
+          <span id="bagCount" class="bag-badge" style="display:none;">(0)</span>
+        </button>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="菜单">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobileNav" class="mobile-nav">
+    <a href="#chronicle" data-i18n="nav.chronicle">品牌纪事</a>
+    <a href="#objects" data-i18n="nav.objects">馆藏器物</a>
+    <a href="#artists" data-i18n="nav.artists">合作艺术家</a>
+    <a href="#almanac" data-i18n="nav.almanac">节气长札</a>
+    <a href="#contact" data-i18n="nav.inquire">私洽预约</a>
+  </div>
+
+  <main>
+    <!-- 01. CINEMATIC HERO -->
+    <section id="hero" class="hero">
+      <div class="hero-media">
+        <img src="assets/hero-bronze-smoke.jpg" alt="岚隅铸铜山峰香插与侧逆光青烟">
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="hero-copy">
+          <p class="hero-kicker" data-i18n="hero.kicker"></p>
+          <h1 class="hero-title" data-i18n="hero.title"></h1>
+          <p class="hero-desc" data-i18n="hero.desc"></p>
+          <div class="hero-cta-row">
+            <a href="#objects" class="btn-maison-light" data-i18n="hero.ctaPrimary"></a>
+            <a href="#artists" class="btn-maison-outline" data-i18n="hero.ctaSecondary"></a>
+          </div>
+        </div>
+        <div class="hero-vertical" aria-hidden="true">
+          <div class="vertical-poem" data-i18n="hero.verticalPoem"></div>
+          <span class="scroll-line"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANIFESTO BREATHING INTERLUDE -->
+    <section class="section-paper manifesto-band">
+      <div class="container">
+        <div class="manifesto-inner">
+          <span class="seal-stamp">隅</span>
+          <p class="manifesto-quote" data-i18n="manifesto.quote"></p>
+          <span class="manifesto-sub" data-i18n="manifesto.sub"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. BRAND CHRONICLE & ORIGIN STORY -->
+    <section id="chronicle" class="section-paper chronicle">
+      <div class="container">
+        <div class="chronicle-grid">
+          <div>
+            <span class="micro-label" data-i18n="chronicle.eyebrow"></span>
+            <h2 class="maison-heading" data-i18n="chronicle.title"></h2>
+            <p class="story-lead" data-i18n="chronicle.lead"></p>
+            <p class="story-prose" data-i18n="chronicle.p1"></p>
+            <p class="story-prose" data-i18n="chronicle.p2"></p>
+
+            <div class="etymology-box">
+              <div class="etymology-cell">
+                <div class="etymology-char">岚 <span>LAN · MIST</span></div>
+                <p data-i18n="chronicle.lanDesc"></p>
+              </div>
+              <div class="etymology-cell">
+                <div class="etymology-char">隅 <span>YU · CORNER</span></div>
+                <p data-i18n="chronicle.yuDesc"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="chronicle-right">
+            <div class="story-chapter-tag" data-i18n="chronicle.creedEyebrow"></div>
+            <div class="maison-principles">
+              <div class="principle-row">
+                <span class="principle-idx">I.</span>
+                <div><h3 data-i18n="chronicle.c1Title"></h3><p data-i18n="chronicle.c1Desc"></p></div>
+              </div>
+              <div class="principle-row">
+                <span class="principle-idx">II.</span>
+                <div><h3 data-i18n="chronicle.c2Title"></h3><p data-i18n="chronicle.c2Desc"></p></div>
+              </div>
+              <div class="principle-row">
+                <span class="principle-idx">III.</span>
+                <div><h3 data-i18n="chronicle.c3Title"></h3><p data-i18n="chronicle.c3Desc"></p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. CURATED OBJECTS — STRICT 3-COLUMN ALIGNED GALLERY -->
+    <section id="objects" class="section-paper objects-section">
+      <div class="container">
+        <div class="catalog-header">
+          <div>
+            <span class="micro-label" data-i18n="objects.eyebrow"></span>
+            <h2 class="maison-heading" style="margin-bottom:0;" data-i18n="objects.title"></h2>
+          </div>
+          <div class="catalog-controls">
+            <div class="filter-tabs" role="tablist">
+              <button type="button" class="filter-tab active" data-filter="all" data-i18n="objects.filterAll"></button>
+              <button type="button" class="filter-tab" data-filter="bronze" data-i18n="objects.filterBronze"></button>
+              <button type="button" class="filter-tab" data-filter="atelier" data-i18n="objects.filterAtelier"></button>
+            </div>
+            <div class="currency-switch" role="group">
+              <button type="button" class="curr-btn active" data-currency="CNY">CNY ¥</button>
+              <button type="button" class="curr-btn" data-currency="USD">USD $</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Strict 3-Column Aligned Grid -->
+        <div id="objectsGrid" class="objects-grid"></div>
+      </div>
+    </section>
+
+    <!-- 04. COLLABORATING ARTISTS & BRONZE STUDIO EXHIBITION (DEEP INK) -->
+    <section id="artists" class="section-dark artists-section">
+      <div class="container">
+        <span class="micro-label" data-i18n="artists.eyebrow"></span>
+        <h2 class="maison-heading" data-i18n="artists.title"></h2>
+
+        <!-- Resident Sculptor Profile -->
+        <div class="artist-feature-grid">
+          <div class="artist-portrait-frame">
+            <img src="assets/plate-02-bronze-horse.jpg" alt="岚隅合作铜雕艺术家创作现场">
+            <div class="artist-portrait-caption" data-i18n="artists.portraitCap"></div>
+          </div>
+
+          <div>
+            <div class="artist-role-tag" data-i18n="artists.roleTag"></div>
+            <h3 class="artist-name" data-i18n="artists.name"></h3>
+            <blockquote class="artist-quote" data-i18n="artists.quote"></blockquote>
+            <p class="artist-bio" data-i18n="artists.bio1"></p>
+            <p class="artist-bio" data-i18n="artists.bio2"></p>
+
+            <div class="artist-meta-grid">
+              <div><span class="artist-meta-label" data-i18n="artists.m1Label"></span><span data-i18n="artists.m1Val"></span></div>
+              <div><span class="artist-meta-label" data-i18n="artists.m2Label"></span><span data-i18n="artists.m2Val"></span></div>
+              <div><span class="artist-meta-label" data-i18n="artists.m3Label"></span><span data-i18n="artists.m3Val"></span></div>
+              <div><span class="artist-meta-label" data-i18n="artists.m4Label"></span><span data-i18n="artists.m4Val"></span></div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:1rem;">
+              <button type="button" id="artistPieceBtn" class="btn-maison-light" data-i18n="artists.ctaPiece"></button>
+              <button type="button" class="btn-maison-outline" data-open-wechat data-i18n="artists.ctaCommission"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collaborating Artist Residency Roster -->
+        <div class="residency-roster">
+          <div class="roster-header">
+            <h3 data-i18n="artists.rosterTitle"></h3>
+            <span data-i18n="artists.rosterSub"></span>
+          </div>
+          <div class="roster-grid">
+            <div class="roster-card active-seat">
+              <div>
+                <span class="roster-num">RESIDENCY 01</span>
+                <h4 data-i18n="artists.r1Title"></h4>
+                <p data-i18n="artists.r1Desc"></p>
+              </div>
+              <div class="roster-status" data-i18n="artists.r1Status"></div>
+            </div>
+            <div class="roster-card">
+              <div>
+                <span class="roster-num">RESIDENCY 02</span>
+                <h4 data-i18n="artists.r2Title"></h4>
+                <p data-i18n="artists.r2Desc"></p>
+              </div>
+              <div class="roster-status" data-i18n="artists.r2Status"></div>
+            </div>
+            <div class="roster-card">
+              <div>
+                <span class="roster-num">RESIDENCY 03</span>
+                <h4 data-i18n="artists.r3Title"></h4>
+                <p data-i18n="artists.r3Desc"></p>
+              </div>
+              <div class="roster-status" data-i18n="artists.r3Status"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 72 Hours of Clay & Fire Documentary -->
+        <div class="atelier-doc">
+          <div class="atelier-doc-head">
+            <div>
+              <span class="micro-label" data-i18n="atelier.eyebrow"></span>
+              <h3 class="maison-heading" style="margin-bottom:0;" data-i18n="atelier.title"></h3>
+            </div>
+            <p data-i18n="atelier.desc"></p>
+          </div>
+
+          <figure class="studio-wide-frame">
+            <img src="assets/studio-wide.jpg" alt="雕塑工作室全貌与铸铜案台">
+            <figcaption class="studio-wide-cap">
+              <span data-i18n="atelier.capLeft"></span>
+              <span data-i18n="atelier.capRight"></span>
+            </figcaption>
+          </figure>
+
+          <div class="craft-timeline">
+            <div class="craft-stage"><div class="craft-roman">I · CLAY</div><h4 data-i18n="atelier.s1Title"></h4><p data-i18n="atelier.s1Desc"></p></div>
+            <div class="craft-stage"><div class="craft-roman">II · WAX</div><h4 data-i18n="atelier.s2Title"></h4><p data-i18n="atelier.s2Desc"></p></div>
+            <div class="craft-stage"><div class="craft-roman">III · 1150°C</div><h4 data-i18n="atelier.s3Title"></h4><p data-i18n="atelier.s3Desc"></p></div>
+            <div class="craft-stage"><div class="craft-roman">IV · PATINA</div><h4 data-i18n="atelier.s4Title"></h4><p data-i18n="atelier.s4Desc"></p></div>
+          </div>
+
+          <div class="edition-strip">
+            <div>
+              <span class="micro-label" data-i18n="atelier.bannerEyebrow"></span>
+              <h3 data-i18n="atelier.bannerTitle"></h3>
+              <p data-i18n="atelier.bannerDesc"></p>
+            </div>
+            <button type="button" id="reserveInauguralBtn" class="btn-maison-light" data-i18n="atelier.bannerBtn"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. SOLAR TERM MONOGRAPH (WARM XUAN PAPER) -->
+    <section id="almanac" class="section-paper almanac">
+      <div class="container">
+        <div style="margin-bottom:2.8rem;">
+          <span class="micro-label" data-i18n="almanac.eyebrow"></span>
+          <h2 class="maison-heading" style="margin-bottom:0;" data-i18n="almanac.title"></h2>
+        </div>
+        <div class="almanac-grid">
+          <div class="almanac-monograph">
+            <div class="almanac-top">
+              <div style="display:flex;align-items:center;gap:0.75rem;">
+                <span class="almanac-term" data-i18n="almanac.termCN"></span>
+                <span class="seal-stamp">节</span>
+              </div>
+              <span class="almanac-sub" data-i18n="almanac.termSub"></span>
+            </div>
+            <p style="margin:0; font-size:0.9rem; color:var(--paper-muted); line-height:1.95;" data-i18n="almanac.termDesc"></p>
+            <ol class="ritual-ol">
+              <li><span>一、</span><div data-i18n="almanac.step1"></div></li>
+              <li><span>二、</span><div data-i18n="almanac.step2"></div></li>
+              <li><span>三、</span><div data-i18n="almanac.step3"></div></li>
+            </ol>
+          </div>
+
+          <div class="journal-stack">
+            <article class="journal-item"><div class="journal-kicker" data-i18n="almanac.j1Tag"></div><h3 data-i18n="almanac.j1Title"></h3><p data-i18n="almanac.j1Desc"></p></article>
+            <article class="journal-item"><div class="journal-kicker" data-i18n="almanac.j2Tag"></div><h3 data-i18n="almanac.j2Title"></h3><p data-i18n="almanac.j2Desc"></p></article>
+            <article class="journal-item"><div class="journal-kicker" data-i18n="almanac.j3Tag"></div><h3 data-i18n="almanac.j3Title"></h3><p data-i18n="almanac.j3Desc"></p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/brand-seal-dark.png" alt="岚隅 LANYU" class="footer-emblem">
+          <div><h4>岚隅 LANYU</h4><p data-i18n="footer.brandDesc"></p></div>
+        </div>
+        <div class="footer-col">
+          <h5 data-i18n="footer.colDomestic"></h5>
+          <p data-i18n="footer.domesticText"></p>
+          <button type="button" class="btn-maison-outline" style="padding:0.65rem 1.25rem; font-size:0.74rem;" data-open-wechat data-i18n="footer.domesticBtn"></button>
+        </div>
+        <div class="footer-col">
+          <h5 data-i18n="footer.colGlobal"></h5>
+          <p data-i18n="footer.globalText"></p>
+          <button type="button" class="btn-maison-outline" style="padding:0.65rem 1.25rem; font-size:0.74rem;" data-open-bag data-i18n="footer.globalBtn"></button>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="footer.copyright"></span>
+        <span data-i18n="footer.provenance"></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- OVERLAYS -->
+  <div id="backdrop" class="backdrop" aria-hidden="true"></div>
+
+  <aside id="dossierDrawer" class="drawer" role="dialog" aria-modal="true">
+    <div class="drawer-header">
+      <span class="drawer-title" data-i18n="drawer.dossierHeader"></span>
+      <button type="button" class="close-btn" data-close-overlay>×</button>
+    </div>
+    <div id="dossierBody" class="drawer-body"></div>
+    <div class="drawer-footer">
+      <button type="button" id="dossierAddBtn" class="btn-maison-dark" style="width:100%;"></button>
+      <button type="button" class="btn-maison-outline-paper" style="width:100%;" data-open-wechat data-i18n="drawer.wechatDirect"></button>
+    </div>
+  </aside>
+
+  <aside id="bagDrawer" class="drawer" role="dialog" aria-modal="true">
+    <div class="drawer-header">
+      <span class="drawer-title" data-i18n="drawer.bagHeader"></span>
+      <button type="button" class="close-btn" data-close-overlay>×</button>
+    </div>
+    <div id="bagBody" class="drawer-body"></div>
+    <div id="bagFooter" class="drawer-footer"></div>
+  </aside>
+
+  <div id="wechatModal" class="modal" role="dialog" aria-modal="true">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem;">
+      <strong style="font-family:var(--font-serif); font-size:1.05rem; font-weight:500; letter-spacing:0.1em;" data-i18n="modal.title"></strong>
+      <button type="button" class="close-btn" data-close-overlay>×</button>
+    </div>
+    <p style="margin:0; font-size:0.84rem; color:var(--paper-muted); line-height:1.85;" data-i18n="modal.desc"></p>
+    <div class="qr-box">
+      <img src="assets/brand-seal-dark.png" alt="岚隅器物">
+      <span style="font-family:var(--font-serif); font-size:0.82rem; letter-spacing:0.14em;">微信视频号：岚隅器物</span>
+    </div>
+    <p style="margin:0 0 1.1rem; text-align:center; font-size:0.74rem; color:var(--paper-muted);" data-i18n="modal.qrNote"></p>
+    <button type="button" id="copyWechatBtn" class="btn-maison-dark" style="width:100%; margin-bottom:0.85rem;">
+      <span id="copyWechatLabel">复制微信号：LANYU_Studio</span>
+    </button>
+    <p style="margin:0; text-align:center; font-size:0.76rem; color:var(--paper-muted);">
+      <span data-i18n="modal.emailLabel"></span>
+      <a href="mailto:atelier@lanyu.life" style="color:var(--bronze); text-decoration:underline;">atelier@lanyu.life</a>
+    </p>
+  </div>
+
+  <script>
+    const SITE_CONFIG = { contactWeChat: "LANYU_Studio", contactEmail: "atelier@lanyu.life" };
+
+    /* 3 Museum-Aligned Pieces: 100% Honest Image-to-Object Correspondence */
+    const PRODUCTS = [
+      {
+        id: "lanyu-mountain-bronze",
+        indexCode: "NO. 01",
+        category: "bronze",
+        image: "assets/plate-01-mountain.jpg",
+        priceCNY: 468, priceUSD: 68,
+        editionCN: "NO. 01 · 限量 50 件", editionEN: "NO. 01 · EDITION OF 50",
+        titleCN: "「山岚」铸铜山峰香插礼盒", titleEN: "Mountain Mist — Cast-Bronze Incense Peak",
+        materialCN: "失蜡法铸铜热着色 · 配天然老山檀线香与黑青石基底", materialEN: "Lost-wax patinated bronze · With natural sandalwood sticks",
+        dimensionsCN: "长 9.2 × 宽 4.8 × 高 5.4 cm · 净重约 310g", dimensionsEN: "9.2 × 4.8 × 5.4 cm · Approx. 310g",
+        provenanceCN: "岚隅 × 合作铜雕艺术家联名首发", provenanceEN: "LANYU × Resident Bronze Sculptor Inaugural Edition",
+        curatorNoteCN: "取意宋代文人「卧游山川」之境。由雕塑家手塑山脊泥稿，经 1150°C 失蜡铸铜与手工火烧着色，使冷冽金属显出如历经风雨的深褐古铜层次。点香时，一缕青烟自山坳升起，便是案头最克制的山岚。",
+        curatorNoteEN: "Conceived from the Song literati ideal of 'Woyou'—wandering mountains in spirit from one's desk. Hand-sculpted in clay and flame-patinated in bronze so woodsmoke rises across weathered ridges.",
+        ritualCN: "1. 净案置石，安放铜山；2. 侧燃天然草木线香一支；3. 静观青烟掠峰，为日常留白十五分钟。",
+        ritualEN: "1. Anchor the bronze peak on dark slate. 2. Light a single botanical incense stick. 3. Observe the drifting ribbon of smoke in fifteen minutes of stillness.",
+        shippingCN: "限量编号预售 15 日内顺丰发出；海外支持 DHL 全球直邮。", shippingEN: "Cast to order within 15 days; Worldwide tracked DHL delivery.",
+        statusCN: "冬至预售中", statusEN: "Pre-Order Open"
+      },
+      {
+        id: "lanyu-cloud-steed",
+        indexCode: "NO. 02",
+        category: "bronze",
+        image: "assets/plate-02-bronze-horse.jpg",
+        priceCNY: 1280, priceUSD: 185,
+        editionCN: "NO. 02 · 藏家限量 30 件", editionEN: "NO. 02 · EDITION OF 30",
+        titleCN: "「踏云」失蜡青铜案头小雕塑", titleEN: "Cloud Stride — Patinated Bronze Study Sculpture",
+        materialCN: "传统失蜡青铜 · 艺术家手工修整做旧 · 附亲签编号证", materialEN: "Lost-wax cast bronze · Hand-chased patina · Signed edition card",
+        dimensionsCN: "长 14.5 × 宽 5.2 × 高 13.8 cm · 净重约 920g", dimensionsEN: "14.5 × 5.2 × 13.8 cm · Approx. 920g",
+        provenanceCN: "合作铜雕艺术家工作室授权藏家版", provenanceEN: "Authorized Sculptor Studio Work · Collector Series",
+        curatorNoteCN: "汲取汉唐马塑雄浑简练的体块语言，隐去繁缛纹饰，只留凝练的昂首筋骨。近一公斤的青铜沉重手感，让轻飘的现代书桌瞬间获得时间的锚点；随经年摩挲，高点处将渐显温润金光。",
+        curatorNoteEN: "Distilling the poised vitality of Han and Tang dynasty equestrian sculpture into quiet contemporary volume. Weighing nearly a kilogram, its surface warms into subtle bronze luster through years of touch.",
+        ritualCN: "1. 置于书房自然侧窗光下，观晨昏雕塑光影移转；2. 偶以干细棉布轻拭，养出温润自然包浆。",
+        ritualEN: "1. Place near natural side window light to observe shifting shadow planes. 2. Buff occasionally with dry cotton to cultivate a living patina.",
+        shippingCN: "专属防震实木藏家盒装，附艺术家亲签编号证书，支持全球直邮。", shippingEN: "Housed in a custom timber collector box with signed certificate; Global shipping.",
+        statusCN: "藏家预约中", statusEN: "Collector Reservation"
+      },
+      {
+        id: "lanyu-atelier-study",
+        indexCode: "NO. 03",
+        category: "atelier",
+        image: "assets/plate-03-atelier-study.jpg",
+        priceCNY: 368, priceUSD: 54,
+        editionCN: "NO. 03 · 工作室小批 20 组", editionEN: "NO. 03 · SMALL BATCH 20",
+        titleCN: "「原初」工作室浮雕模印与窑变茶盏", titleEN: "Origin — Sculptor Relief Cast & Kiln-Glazed Cup",
+        materialCN: "雕塑工作室手作石膏浮雕藏片 · 手工铁锈釉粗陶茶盏", materialEN: "Studio plaster relief study · Hand-thrown iron-glaze stoneware cup",
+        dimensionsCN: "浮雕藏片约 16 × 12 cm · 粗陶茶盏容量 85 ml", dimensionsEN: "Relief approx. 16 × 12 cm · Stoneware cup 85 ml",
+        provenanceCN: "岚隅「工作室档案」特别策展系列", provenanceEN: "LANYU 'Atelier Archive' Curated Study Series",
+        curatorNoteCN: "在雕塑最终化作青铜之前，那些留存着泥痕与手工刻度的翻模原片，往往拥有最动人的粗粝诗意。我们将工作室窗台上的原初模印与手工铁锈釉茶盏并置，献给偏爱过程之美的藏家。",
+        curatorNoteEN: "Before molten bronze emerges, plaster molds retain the most intimate traces of the sculptor's hand. Paired with an iron-glazed studio teacup, this archive set honors the quiet beauty of making.",
+        ritualCN: "1. 浮雕模印可作书房立摆或镇纸，承接自然光影；2. 粗陶茶盏适配冬日温热岩茶与陈年普洱。",
+        ritualEN: "1. Display the plaster relief upright or as a study paperweight. 2. Reserve the iron-glazed cup for warm oolong or aged pu'er tea.",
+        shippingCN: "防震加厚礼盒包装，现货 48 小时内发出，支持全球直邮。", shippingEN: "Reinforced protective gift box; Ships within 48h globally.",
+        statusCN: "档案现货", statusEN: "Archive In Stock"
+      }
+    ];
+
+    const I18N = {
+      zh: {
+        pageTitle: "岚隅 LANYU｜当代东方器物 · 铜雕艺术与案头清供",
+        nav: { chronicle: "品牌纪事", objects: "馆藏器物", artists: "合作艺术家", almanac: "节气长札", inquire: "私洽", bag: "收藏袋" },
+        hero: {
+          kicker: "LANYU MAISON  ·  CONTEMPORARY ORIENTAL OBJECTS",
+          title: "山岚青烟，安顿一隅",
+          desc: "从十年山川行摄与视觉设计出发，携手当代雕塑与手作艺术家，以失蜡法青铜、天然草木与克制光影，为现代书房重筑一方安静的东方清供空间。",
+          ctaPrimary: "阅览馆藏器物", ctaSecondary: "走近合作艺术家",
+          verticalPoem: "方寸案头 · 器物有温 · 空间自成气场"
+        },
+        manifesto: {
+          quote: "「 真正高级的东方气场，从不依赖喧闹的符号；一件经得起光影与时间摩挲的器物，便足以安顿一方空间。 」",
+          sub: "LANYU  ·  CURATED FOR QUIET CONTEMPLATION"
+        },
+        chronicle: {
+          eyebrow: "CHAPTER I · BRAND CHRONICLE",
+          title: "缘起：从旷野光影到一方书案",
+          lead: "我们曾习惯在山川旷野的侧逆光里寻找寂静；回到城市书桌前，却发现日常被冰冷的屏幕与毫无时间感的工业制品填满。",
+          p1: "宋明文人称书案上的雅石、铜炉与清香为「案头清供」，又将案头观山喻为「卧游」——即便身处闹市一隅，只需方寸之间的一件有重量的器物、一缕缓缓升起的草木青烟，精神便能重新回到山川与四时节律之中。",
+          p2: "「岚隅」由此而生。我们剥离市面上对传统文化廉价的玄虚渲染与大红大金的符号堆砌，回到设计本身的克制、材质的本真与艺术家的手工温度，打造能够陪伴五年、十年、愈用愈温润的当代东方器物。",
+          lanDesc: "山间流动的雾气，亦是案头升起的一缕天然青烟。象征轻灵的气味、自然光影与呼吸感。",
+          yuDesc: "居室之中留给自己的安静角落。象征建筑尺度的克制、金属山石的沉稳与空间气场。",
+          creedEyebrow: "MAISON PRINCIPLES · 三条造物准则",
+          c1Title: "不谈玄虚，回归材质与光影本真", c1Desc: "拒绝任何夸大功效与迷信话术。每一件器物都经主理人在真实自然光下反复使用、闻香、触摸，唯有经得起细看的材质方入岚隅馆藏。",
+          c2Title: "艺术微缩，让原作走入日常书桌", c2Desc: "不采用流水线通货。我们深入合作雕塑家与手艺人的真实工作室，将纯艺造型语言转化为案头可用的限量编号器物，保留真实的创作尊严与签名价值。",
+          c3Title: "立足中国源流，面向世界藏家", c3Desc: "以中国二十四节气、古法合香与传统失蜡铸铜为母体，配合严谨的双语文化档案与全球直邮包装，让东方造物之美自然抵达海内外当代空间。"
+        },
+        objects: {
+          eyebrow: "CHAPTER II · ARCHIVE & OBJECTS",
+          title: "严选馆藏器物",
+          filterAll: "全部馆藏 (03)", filterBronze: "失蜡铜艺 (02)", filterAtelier: "工作室档案 (01)",
+          viewDossier: "查阅档案", statusLabel: "状态"
+        },
+        artists: {
+          eyebrow: "CHAPTER III · COLLABORATING ARTISTS",
+          title: "合作艺术家与驻留共创",
+          portraitCap: "纪实摄影 · 合作铜雕艺术家工作室案头与手工修蜡过程",
+          roleTag: "RESIDENT SCULPTOR · 首位联名驻留雕塑家",
+          name: "合作铜雕艺术家（署名待定）",
+          quote: "「 雕塑不该只被仰望在美术馆冰冷的基座上；当它缩小到能被手掌反复摩挲、承接一缕香烟，才真正进入了人的日常时间。 」",
+          bio1: "深耕当代造型艺术与传统青铜铸造十余年，作品游走于汉唐雕塑的雄浑体块与当代极简留白之间，长期被海内外私宅空间与独立藏家收藏。",
+          bio2: "此次与「岚隅」携手开启首个「案头微缩铜艺」共创计划——亲自操刀泥塑起稿、监制失蜡法铸造与手工火烧着色，将原本数千元级的纯艺雕塑语言，浓缩进每一件限量编号、触手可及的案头器物之中。",
+          m1Label: "核心媒介", m1Val: "失蜡法青铜 · 传统泥塑造型",
+          m2Label: "标志工艺", m2Val: "手工火烧与矿物热着色包浆",
+          m3Label: "联名版数", m3Val: "严格限量 30–50 件 · 落款编号",
+          m4Label: "共创首作", m4Val: "「山岚」香插 & 「踏云」雕塑",
+          ctaPiece: "预约艺术家联名首作", ctaCommission: "藏家定制与私洽合作",
+          rosterTitle: "岚隅艺术家驻留计划 · 2026–2027 共创席位",
+          rosterSub: "以严谨策展制，每年仅与 2–3 位独立艺术家深度联名",
+          r1Title: "失蜡法铜雕造型", r1Desc: "以青铜之沉稳压住案头气场，涵盖铸铜香插、书房镇纸与限量微型雕塑。", r1Status: "已启幕 · 2026 冬至首发",
+          r2Title: "柴烧与窑变粗陶", r2Desc: "寻访景德镇与德化独立陶艺家，共创适配东方香茶的素釉茶盏与花器。", r2Status: "2027 春季 · 艺术家寻访中",
+          r3Title: "天然大漆与老木作", r3Desc: "以传统大漆温润光泽结合胡桃木案台器皿，构建完整的 1㎡ 书房器物体系。", r3Status: "2027 席位 · 开放艺术家自荐"
+        },
+        atelier: {
+          eyebrow: "THE CRAFT · 泥与火的七十二小时",
+          title: "一件青铜器物的诞生纪实",
+          desc: "从一捧湿润的雕塑泥，到 1150°C 熔融浇注的青铜，再到火枪与矿物液交织出的独特包浆——没有任何两件岚隅铜器完全相同。这正是手工造物区别于工业复制品的灵魂所在。",
+          capLeft: "合作雕塑工作室实景 · 自然侧窗光下的泥稿、模印与铜器",
+          capRight: "全程采用传统失蜡精密铸造工艺 · 绝非压铸合金仿铜",
+          s1Title: "手工泥塑起稿", s1Desc: "雕塑家以手塑形，在自然侧光下反复调整山脊与体块起伏，让器物自带雕塑骨架。",
+          s2Title: "精密翻模修蜡", s2Desc: "翻制石膏与硅胶阴模，灌注雕塑蜡后逐件手工精修，保留每一道细腻的塑痕肌理。",
+          s3Title: "高温失蜡铸铜", s3Desc: "脱蜡焙烧后浇注 1150°C 熔融铜液，冷却破壳、手工打磨修整，呈现出沉稳压手的金属密度。",
+          s4Title: "热着色与落款编号", s4Desc: "以传统火烧热着色赋予深邃古铜层次，底部镌刻「岚隅」印记与唯一限量编号，附艺术家签卡。",
+          bannerEyebrow: "INAUGURAL EDITION · 2026 冬至限量预售",
+          bannerTitle: "「山岚」铸铜山峰香插礼盒 · 全球限量 50 件",
+          bannerDesc: "每件附独立编号收藏卡（No. 001 / 050）与天然老山檀线香，先预约后铸造，支持国内顺丰与海外 DHL 直邮。",
+          bannerBtn: "预约限量编号"
+        },
+        almanac: {
+          eyebrow: "CHAPTER IV · CHINESE ALMANAC",
+          title: "节气长札：顺时而居的日常仪轨",
+          termCN: "冬至", termSub: "WINTER SOLSTICE · 一阳生",
+          termDesc: "岁末寒深，昼短夜长至极，阳气却于静默处悄然回升。古人视冬至为四时焕新的微光起点——不必繁复喧嚣，只需归整案头杂物，以一器一香，开启安静而丰盈的新周期。",
+          step1: "清空书桌多余杂物，以一件有分量的铜器或黑青石板定住视觉重心。",
+          step2: "择午后斜阳或入夜时分，点燃一支天然草木线香，静观青烟缓缓掠过铜峰。",
+          step3: "放下屏幕十五分钟，喝完一杯温热的岩茶，让思绪重新落回当下这一隅。",
+          j1Tag: "美学札记 · 01", j1Title: "古人的「五行配色」，其实是最高级的现代空间公式", j1Desc: "青、赤、黄、白、黑并非刺眼的工业原色，而是源自大地的黛青、朱砂、缃黄、月白与玄墨——天然低饱和矿物色，天生契合当代极简居所。",
+          j2Tag: "材质手记 · 02", j2Title: "木温、石静、铜沉：书房为什么总要留一件青铜器？", j2Desc: "屏幕是轻飘的，纸张是短暂的；唯有一块历经烈火浇注的青铜，拥有可被双手感知的时间密度与随岁月生长的温润包浆。",
+          j3Tag: "用香之道 · 03", j3Title: "三秒辨别天然古法草木香与廉价化学香精", j3Desc: "纯天然草木线香在侧逆光下烟色淡白通透、香灰自然卷曲而不烫手，燃尽后只留清冽松檀余韵，久闻不晕、不喧宾夺主。"
+        },
+        footer: {
+          brandDesc: "山岚青烟，安顿一隅。当代东方器物策展品牌与艺术家联名工作室，致力于将中国传统造物美学带入现代日常空间。",
+          colDomestic: "微信生态与国内私洽", domesticText: "微信视频号搜索「岚隅器物」观看每周实拍的 1㎡ 桌面光影与铜雕工作室纪录片；藏家定制与企业礼盒请私洽主理人。", domesticBtn: "打开视频号与私洽名片",
+          colGlobal: "全球藏家与出海直邮（DTC）", globalText: "面向全球东方美学藏家，提供英文文化档案、防震实木藏家盒及 DHL 全球直邮；支持通过收藏袋提交海外预售登记。", globalBtn: "查看收藏袋 / 海外预售",
+          copyright: "© 2026 岚隅 LANYU · 当代东方器物美学. 保留所有权利。", provenance: "中国原创设计与艺术家联名 · 全球直邮架构已就绪"
+        },
+        drawer: {
+          dossierHeader: "器物档案 · OBJECT DOSSIER", specMaterial: "材质工艺", specDim: "尺寸与重量", specProvenance: "出品与溯源", specShipping: "配送与直邮",
+          curatorLabel: "策展人手记：", ritualLabel: "案头仪轨：", addBag: "加入收藏袋 / 限量预约", addedBag: "已加入收藏袋 ✓", wechatDirect: "微信视频号 / 私洽咨询此件",
+          bagHeader: "收藏袋与预售预约 · COLLECTOR BAG", bagEmpty: "收藏袋暂为空。阅览馆藏器物，将心仪作品加入限量预售或全球直邮咨询清单。",
+          subtotal: "预估小计", channelLabel: "预约与履行通道（已预留海外独立站结账接口）",
+          channelDomestic: "中国大陆 · 微信主理人确认与顺丰发货", channelGlobal: "海外藏家 · 邮箱接收国际预售账单与 DHL 直邮链接",
+          contactLabel: "微信号或电子邮箱", contactPlaceholder: "例如：微信号 或 collector@example.com", regionLabel: "收货城市 / 国家",
+          submitReserve: "提交限量预约清单", reserveSuccessTitle: "预约清单已登记",
+          reserveSuccessDesc: "感谢您的收藏意向。我们已记录所选作品与联系方式；后续接入 Stripe / Shopify 独立站收款后，海外藏家可在此一键完成全球支付。", remove: "移除"
+        },
+        modal: {
+          title: "「岚隅器物」视频号与主理人私洽",
+          desc: "微信视频号搜索「岚隅器物」观看雕塑工作室实景与案头光影短片；限量版藏家预订、艺术家联名合作及商务礼盒定制，请直接添加主理人。",
+          qrNote: "（正式上线前，替换为您的真实微信视频号 / 企业微信二维码）",
+          copyWechat: "复制微信号：", copied: "已复制 ✓", emailLabel: "海外藏家与艺术合作邮箱："
+        }
+      },
+      en: {
+        pageTitle: "LANYU 岚隅 | Contemporary Oriental Objects & Cast-Bronze Craft",
+        nav: { chronicle: "Chronicle", objects: "Objects", artists: "Artists", almanac: "Almanac", inquire: "Inquire", bag: "Bag" },
+        hero: {
+          kicker: "LANYU MAISON  ·  CONTEMPORARY ORIENTAL OBJECTS",
+          title: "Mountain Mist, A Quiet Corner",
+          desc: "Born from a decade of landscape photography and visual design. Working alongside contemporary Chinese bronze sculptors and ateliers to craft quiet, enduring objects for a single square meter of stillness.",
+          ctaPrimary: "Explore Archive", ctaSecondary: "Meet the Artists",
+          verticalPoem: "山岚青烟 · 安顿一隅"
+        },
+        manifesto: {
+          quote: "“True Oriental stillness never shouts through ornament; a single object worthy of daylight and years of touch is enough to anchor a room.”",
+          sub: "LANYU  ·  CURATED FOR QUIET CONTEMPLATION"
+        },
+        chronicle: {
+          eyebrow: "CHAPTER I · BRAND CHRONICLE",
+          title: "Origin: From Mountain Light to the Quiet Study",
+          lead: "After a decade seeking silence in side-lit mountain valleys, we returned to urban desks surrounded by weightless screens and disposable industrial objects.",
+          p1: "During the Song and Ming dynasties, Chinese literati called treasured study pieces 'Antou Qinggong' (Desk Offerings) and spoke of 'Woyou'—wandering mountain ridges in spirit simply by contemplating a sculpted rock and a ribbon of natural woodsmoke.",
+          p2: "LANYU was founded to revive that restraint for contemporary spaces. Stripping away ornate clichés and mysticism, we return to tactile honesty—patinated bronze, raw slate, and pure botanicals designed to deepen in beauty over decades.",
+          lanDesc: "Drifting mountain mist—and a delicate wisp of botanical incense rising across the desk.",
+          yuDesc: "A sheltered corner reserved for stillness—architectural proportion, grounded bronze, and calm space.",
+          creedEyebrow: "MAISON PRINCIPLES · THREE PILLARS",
+          c1Title: "Honest Materiality Over Mysticism", c1Desc: "Zero exaggerated claims or superstitious clichés. Every object is lived with and photographed in real daylight before entering the LANYU archive.",
+          c2Title: "Fine Sculpture Translated for Daily Ritual", c2Desc: "Never factory souvenirs. We partner directly with independent sculptors to create numbered, signed desk editions that honor artistic dignity.",
+          c3Title: "Rooted in China, Crafted for the World", c3Desc: "Anchored in the 24 Chinese Solar Terms, lost-wax bronze casting, and herbal incense heritage—presented with bilingual provenance and worldwide delivery."
+        },
+        objects: {
+          eyebrow: "CHAPTER II · ARCHIVE & OBJECTS",
+          title: "Curated Desk Objects",
+          filterAll: "All Archive (03)", filterBronze: "Cast Bronze (02)", filterAtelier: "Atelier Study (01)",
+          viewDossier: "View Dossier", statusLabel: "Status"
+        },
+        artists: {
+          eyebrow: "CHAPTER III · COLLABORATING ARTISTS",
+          title: "Resident Sculptor & Co-Creation",
+          portraitCap: "Documentary · Resident bronze sculptor refining wax & patina at the workbench",
+          roleTag: "RESIDENT SCULPTOR · INAUGURAL COLLABORATOR",
+          name: "Partner Bronze Sculptor (Name to Be Announced)",
+          quote: "“Sculpture should not remain untouchable on a gallery pedestal. Only when it fits the human hand and holds a ribbon of incense does it enter daily time.”",
+          bio1: "With over a decade dedicated to figurative and abstract bronze casting, our inaugural partner sculptor bridges the poised gravity of Han and Tang dynasty forms with minimalist contemporary silhouettes.",
+          bio2: "Together with LANYU, the studio translates gallery-grade bronze language into strictly numbered miniature desk editions—personally overseeing clay modeling, lost-wax casting, and flame patination.",
+          m1Label: "Primary Medium", m1Val: "Lost-Wax Cast Bronze · Hand Clay Modeling",
+          m2Label: "Signature Craft", m2Val: "Traditional Flame & Mineral Heat Patination",
+          m3Label: "Edition Discipline", m3Val: "Strictly Limited to 30–50 Numbered Pieces",
+          m4Label: "Inaugural Works", m4Val: "Mountain Mist Peak & Cloud Stride Sculpture",
+          ctaPiece: "Reserve Inaugural Edition", ctaCommission: "Private Collector Commissions",
+          rosterTitle: "LANYU Artist Residency · 2026–2027 Curatorial Roster",
+          rosterSub: "Strict curatorial discipline — only 2–3 deep studio collaborations per year",
+          r1Title: "Lost-Wax Bronze Sculpture", r1Desc: "Grounding desk sanctuaries through dense patinated bronze incense peaks, paperweights, and miniature sculptures.", r1Status: "Active · Winter Solstice 2026 Debut",
+          r2Title: "Wood-Fired & Kiln-Glazed Ceramics", r2Desc: "Collaborating with independent Jingdezhen and Dehua ceramicists on minimalist tea and incense vessels.", r2Status: "Spring 2027 · In Curatorial Dialogue",
+          r3Title: "Natural Urushi Lacquer & Timber", r3Desc: "Pairing aged walnut trays and natural Chinese lacquerware to complete the 1㎡ study landscape.", r3Status: "2027 Residency · Open to Proposals"
+        },
+        atelier: {
+          eyebrow: "THE CRAFT · 72 HOURS OF CLAY & FIRE",
+          title: "Anatomy of a Cast-Bronze Object",
+          desc: "From wet studio clay to 1,150°C molten bronze and mineral flame patination, no two LANYU pieces ever share the exact same surface luster—the unmistakable signature of authentic handwork.",
+          capLeft: "Inside the Partner Bronze Atelier · Raw clay, plaster molds, and chisels in window light",
+          capRight: "100% Traditional Lost-Wax Bronze Casting — Never Die-Cast Zinc Alloy",
+          s1Title: "Hand Clay Modeling", s1Desc: "Sculpted by hand under natural side-light to balance silhouette rhythm and quiet shadow falloff.",
+          s2Title: "Mold & Wax Refinement", s2Desc: "Silicone and plaster molds capture subtle tool marks before each wax positive is refined individually.",
+          s3Title: "1,150°C Lost-Wax Pour", s3Desc: "Molten bronze is poured into heated ceramic shells, cooled, broken free, and hand-chased for tactile weight.",
+          s4Title: "Flame Patination & Edition", s4Desc: "Mineral heat patination creates deep antique bronze layers; stamped with LANYU mark and unique edition number.",
+          bannerEyebrow: "INAUGURAL EDITION · WINTER SOLSTICE 2026",
+          bannerTitle: "Mountain Mist Cast-Bronze Incense Peak — Edition of 50",
+          bannerDesc: "Includes signed numbered card (No. 001 / 050) and natural sandalwood sticks. Cast to order with worldwide DHL shipping.",
+          bannerBtn: "Reserve Numbered Edition"
+        },
+        almanac: {
+          eyebrow: "CHAPTER IV · CHINESE ALMANAC",
+          title: "Solar Term Journal: Living in Quiet Rhythm",
+          termCN: "冬至", termSub: "WINTER SOLSTICE · RETURN OF LIGHT",
+          termDesc: "At the deepest stillness of winter, daylight subtly begins to return. Traditional Chinese almanacs honor Dongzhi not with extravagance, but by clearing one's desk and lighting a stick of pure wood incense.",
+          step1: "Clear visual noise; anchor your workspace with dense bronze or cleaved dark slate.",
+          step2: "At dusk, light a single stick of pure cypress-sandalwood incense and watch mist rise over the peak.",
+          step3: "Step away from screens for fifteen quiet minutes with a warm stoneware cup of tea.",
+          j1Tag: "AESTHETIC NOTE · 01", j1Title: "The Classical Five Elements as a Modern Color Architecture", j1Desc: "Rather than loud primaries, classical Chinese Five Elements tones derive from muted earth pigments—indigo slate, cinnabar, ochre, moon white, and ink.",
+          j2Tag: "MATERIAL STUDY · 02", j2Title: "Wood, Stone, Bronze: Why Contemplative Studies Keep Metal", j2Desc: "Screens feel weightless and paper fades; fire-cast bronze introduces enduring gravity and a living patina shaped by years of human touch.",
+          j3Tag: "INCENSE CRAFT · 03", j3Title: "Recognizing Pure Botanical Incense in Three Seconds", j3Desc: "Genuine Chinese herbal incense emits delicate translucent smoke and leaves a clean woodland hush—never synthetic perfume."
+        },
+        footer: {
+          brandDesc: "Mountain Mist, A Quiet Corner. Contemporary Chinese craft curation and artist-edition bronze studio dedicated to calm daily rituals.",
+          colDomestic: "China WeChat & Video Account", domesticText: "Search 「岚隅器物」 on WeChat Video Account for weekly bronze atelier films and 1㎡ desk light studies, or connect directly with our curator.", domesticBtn: "WeChat Video Account & Card",
+          colGlobal: "Global Collectors & DTC Shipping", globalText: "Worldwide tracked DHL delivery with English provenance certificates and custom timber boxes. Reserve numbered editions via your Collector Bag.", globalBtn: "Open Collector Bag / Inquiry",
+          copyright: "© 2026 LANYU (岚隅). All rights reserved.", provenance: "Original Chinese Craft · Global DTC Ready"
+        },
+        drawer: {
+          dossierHeader: "OBJECT DOSSIER · 器物档案", specMaterial: "Material & Craft", specDim: "Dimensions & Weight", specProvenance: "Provenance", specShipping: "Shipping",
+          curatorLabel: "Curator's Note: ", ritualLabel: "Daily Ritual: ", addBag: "Add to Collector Bag", addedBag: "Added to Bag ✓", wechatDirect: "Private Curatorial Inquiry",
+          bagHeader: "COLLECTOR BAG & RESERVATION", bagEmpty: "Your collector bag is empty. Explore curated objects to reserve numbered editions or request global delivery.",
+          subtotal: "Estimated Subtotal", channelLabel: "Fulfillment Channel (Global DTC Checkout Ready)",
+          channelDomestic: "Mainland China · WeChat Curatorial Confirmation", channelGlobal: "International · Email Pre-Order Invoice & DHL Shipping",
+          contactLabel: "Email Address or WeChat ID", contactPlaceholder: "e.g. collector@example.com or WeChat ID", regionLabel: "Destination City / Country",
+          submitReserve: "Submit Reservation Request", reserveSuccessTitle: "Reservation Recorded",
+          reserveSuccessDesc: "Thank you. Your piece selection has been saved. Once Stripe / Shopify checkout is connected, international collectors can complete payment directly here.", remove: "Remove"
+        },
+        modal: {
+          title: "Connect with LANYU Studio",
+          desc: "Search 「岚隅器物」 on WeChat Video Account for weekly bronze atelier films and desk light studies, or contact our curator directly for private editions.",
+          qrNote: "(Replace with your live WeChat Video Account / Studio QR code before launch)",
+          copyWechat: "Copy WeChat ID: ", copied: "Copied ✓", emailLabel: "International Collector & Press Email: "
+        }
+      }
+    };
+
+    let state = { lang: "zh", currency: "CNY", filter: "all", activeProductId: null, bag: [] };
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => Array.from(document.querySelectorAll(s));
+    const t = (path) => path.split(".").reduce((a, k) => (a ? a[k] : ""), I18N[state.lang]);
+    const formatPrice = (p) => (state.currency === "USD" ? `$${p.priceUSD} USD` : `¥${p.priceCNY}`);
+
+    function updateBagBadge() {
+      const n = state.bag.reduce((s, i) => s + i.qty, 0);
+      const b = $("#bagCount");
+      b.textContent = `(${n})`;
+      b.style.display = n > 0 ? "inline" : "none";
+    }
+
+    function applyTranslations() {
+      document.documentElement.lang = state.lang;
+      document.title = t("pageTitle");
+      $$("[data-i18n]").forEach((el) => {
+        const val = t(el.dataset.i18n);
+        if (!val) return;
+        if (val.includes("\n")) el.innerHTML = val.replace(/\n/g, "<br>");
+        else el.textContent = val;
+      });
+      $$(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === state.lang));
+      $$(".curr-btn").forEach((b) => b.classList.toggle("active", b.dataset.currency === state.currency));
+      $("#copyWechatLabel").textContent = t("modal.copyWechat") + SITE_CONFIG.contactWeChat;
+      renderProducts();
+      if (state.activeProductId) renderDossier(state.activeProductId);
+      renderBag();
+    }
+
+    function renderProducts() {
+      const list = state.filter === "all" ? PRODUCTS : PRODUCTS.filter((p) => p.category === state.filter);
+      const isEN = state.lang === "en";
+      $("#objectsGrid").innerHTML = list.map((p) => `
+        <article class="object-card" data-product-id="${p.id}" tabindex="0" role="button">
+          <div class="object-frame">
+            <img src="${p.image}" alt="${isEN ? p.titleEN : p.titleCN}">
+          </div>
+          <div class="object-index-row">
+            <span class="object-edition-label">${isEN ? p.editionEN : p.editionCN}</span>
+            <span class="object-price">${formatPrice(p)}</span>
+          </div>
+          <h3 class="object-title">${isEN ? p.titleEN : p.titleCN}</h3>
+          <p class="object-material">${isEN ? p.materialEN : p.materialCN}</p>
+          <div class="object-cta-row">
+            <span>${isEN ? p.statusEN : p.statusCN}</span>
+            <span class="object-cta-link">${t("objects.viewDossier")} <span>──→</span></span>
+          </div>
+        </article>
+      `).join("");
+      $$(".object-card").forEach((c) => {
+        c.addEventListener("click", () => openDossier(c.dataset.productId));
+        c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDossier(c.dataset.productId); } });
+      });
+    }
+
+    function openBackdrop() { $("#backdrop").classList.add("open"); document.body.style.overflow = "hidden"; }
+    function closeAllOverlays() {
+      ["#backdrop", "#dossierDrawer", "#bagDrawer", "#wechatModal", "#mobileNav"].forEach((s) => $(s).classList.remove("open"));
+      document.body.style.overflow = "";
+    }
+
+    function openDossier(id) {
+      state.activeProductId = id;
+      renderDossier(id);
+      closeAllOverlays();
+      openBackdrop();
+      $("#dossierDrawer").classList.add("open");
+    }
+
+    function renderDossier(id) {
+      const p = PRODUCTS.find((x) => x.id === id);
+      if (!p) return;
+      const isEN = state.lang === "en";
+      $("#dossierBody").innerHTML = `
+        <img class="dossier-img" src="${p.image}" alt="${isEN ? p.titleEN : p.titleCN}">
+        <div style="font-family:var(--font-serif);font-size:0.72rem;letter-spacing:0.2em;color:var(--bronze);margin-bottom:0.4rem;">${isEN ? p.editionEN : p.editionCN} · ${isEN ? p.statusEN : p.statusCN}</div>
+        <div class="dossier-head-row"><h3>${isEN ? p.titleEN : p.titleCN}</h3><span class="dossier-price">${formatPrice(p)}</span></div>
+        <div class="dossier-specs">
+          <div><span class="spec-k">${t("drawer.specMaterial")}</span>${isEN ? p.materialEN : p.materialCN}</div>
+          <div><span class="spec-k">${t("drawer.specDim")}</span>${isEN ? p.dimensionsEN : p.dimensionsCN}</div>
+          <div><span class="spec-k">${t("drawer.specProvenance")}</span>${isEN ? p.provenanceEN : p.provenanceCN}</div>
+          <div><span class="spec-k">${t("drawer.specShipping")}</span>${isEN ? p.shippingEN : p.shippingCN}</div>
+        </div>
+        <div class="curator-note">
+          <p style="margin:0 0 0.75rem;"><strong>${t("drawer.curatorLabel")}</strong>${isEN ? p.curatorNoteEN : p.curatorNoteCN}</p>
+          <p style="margin:0;"><strong>${t("drawer.ritualLabel")}</strong>${isEN ? p.ritualEN : p.ritualCN}</p>
+        </div>`;
+      const btn = $("#dossierAddBtn");
+      btn.textContent = t("drawer.addBag");
+      btn.onclick = () => {
+        const ex = state.bag.find((i) => i.id === p.id);
+        if (ex) ex.qty += 1; else state.bag.push({ id: p.id, qty: 1 });
+        updateBagBadge();
+        btn.textContent = t("drawer.addedBag");
+        setTimeout(() => openBag(), 320);
+      };
+    }
+
+    function openBag() { renderBag(); closeAllOverlays(); openBackdrop(); $("#bagDrawer").classList.add("open"); }
+
+    function renderBag() {
+      const isEN = state.lang === "en";
+      if (!state.bag.length) {
+        $("#bagBody").innerHTML = `<p style="color:var(--paper-muted);font-size:0.9rem;line-height:1.9;padding-top:1rem;">${t("drawer.bagEmpty")}</p>`;
+        $("#bagFooter").innerHTML = "";
+        return;
+      }
+      let cny = 0, usd = 0;
+      const items = state.bag.map((e) => {
+        const p = PRODUCTS.find((x) => x.id === e.id);
+        cny += p.priceCNY * e.qty; usd += p.priceUSD * e.qty;
+        return `<div class="bag-item">
+          <img src="${p.image}" alt="">
+          <div><h4>${isEN ? p.titleEN : p.titleCN}</h4><p>${formatPrice(p)} · ${isEN ? p.editionEN : p.editionCN}</p>
+          <div class="qty-box"><button type="button" data-qid="${p.id}" data-d="-1">−</button><span>${e.qty}</span><button type="button" data-qid="${p.id}" data-d="1">+</button></div></div>
+          <button type="button" data-qid="${p.id}" data-d="-99" style="background:none;border:none;font-size:0.74rem;color:var(--paper-muted);cursor:pointer;">${t("drawer.remove")}</button>
+        </div>`;
+      }).join("");
+      $("#bagBody").innerHTML = `${items}
+        <div class="form-field" style="margin-top:1.25rem;"><label>${t("drawer.channelLabel")}</label>
+          <select><option ${!isEN ? "selected" : ""}>${t("drawer.channelDomestic")}</option><option ${isEN ? "selected" : ""}>${t("drawer.channelGlobal")}</option></select></div>
+        <div class="form-field"><label>${t("drawer.contactLabel")}</label><input id="collectorContact" type="text" placeholder="${t("drawer.contactPlaceholder")}"></div>
+        <div class="form-field"><label>${t("drawer.regionLabel")}</label><input type="text" placeholder="${isEN ? "United States / UK / Singapore..." : "例如：北京 / 上海 / 深圳 / 海外"}"></div>
+        <div id="reserveStatus"></div>`;
+      $("#bagFooter").innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0.35rem;">
+          <span style="font-size:0.8rem;letter-spacing:0.14em;color:var(--paper-muted);">${t("drawer.subtotal")}</span>
+          <strong style="font-family:var(--font-serif);font-size:1.2rem;color:var(--bronze);">${state.currency === "USD" ? `$${usd} USD` : `¥${cny}`}</strong>
+        </div>
+        <button type="button" id="submitReserveBtn" class="btn-maison-dark" style="width:100%;">${t("drawer.submitReserve")}</button>`;
+      $$("[data-qid]").forEach((b) => b.addEventListener("click", () => {
+        const idx = state.bag.findIndex((i) => i.id === b.dataset.qid);
+        if (idx > -1) {
+          state.bag[idx].qty += parseInt(b.dataset.d, 10);
+          if (state.bag[idx].qty <= 0) state.bag.splice(idx, 1);
+          updateBagBadge(); renderBag();
+        }
+      }));
+      $("#submitReserveBtn").addEventListener("click", () => {
+        const inp = $("#collectorContact");
+        if (!inp.value.trim()) { inp.focus(); inp.style.borderColor = "var(--cinnabar)"; return; }
+        inp.style.borderColor = "";
+        $("#reserveStatus").innerHTML = `<div class="confirm-box"><strong>${t("drawer.reserveSuccessTitle")}</strong><br>${t("drawer.reserveSuccessDesc")}</div>`;
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      window.addEventListener("scroll", () => $("#siteHeader").classList.toggle("scrolled", window.scrollY > 42), { passive: true });
+      $$(".lang-btn").forEach((b) => b.addEventListener("click", () => {
+        state.lang = b.dataset.lang;
+        state.currency = state.lang === "en" ? "USD" : "CNY";
+        applyTranslations();
+      }));
+      $$(".curr-btn").forEach((b) => b.addEventListener("click", () => { state.currency = b.dataset.currency; applyTranslations(); }));
+      $$(".filter-tab").forEach((tab) => tab.addEventListener("click", () => {
+        state.filter = tab.dataset.filter;
+        $$(".filter-tab").forEach((x) => x.classList.toggle("active", x === tab));
+        renderProducts();
+      }));
+      $("#backdrop").addEventListener("click", closeAllOverlays);
+      $$("[data-close-overlay]").forEach((b) => b.addEventListener("click", closeAllOverlays));
+      $$("[data-open-bag]").forEach((b) => b.addEventListener("click", openBag));
+      $$("[data-open-wechat]").forEach((b) => b.addEventListener("click", () => { closeAllOverlays(); openBackdrop(); $("#wechatModal").classList.add("open"); }));
+      $("#reserveInauguralBtn").addEventListener("click", () => openDossier("lanyu-mountain-bronze"));
+      $("#artistPieceBtn").addEventListener("click", () => openDossier("lanyu-mountain-bronze"));
+      $("#mobileMenuBtn").addEventListener("click", () => $("#mobileNav").classList.toggle("open"));
+      $$("#mobileNav a").forEach((a) => a.addEventListener("click", () => $("#mobileNav").classList.remove("open")));
+      $("#copyWechatBtn").addEventListener("click", () => {
+        if (navigator.clipboard) navigator.clipboard.writeText(SITE_CONFIG.contactWeChat).catch(() => {});
+        $("#copyWechatLabel").textContent = t("modal.copied");
+        setTimeout(() => { $("#copyWechatLabel").textContent = t("modal.copyWechat") + SITE_CONFIG.contactWeChat; }, 1800);
+      });
+      applyTranslations();
+    });
+  </script>
+</body>
+</html>
